@@ -1,26 +1,42 @@
 # Campo Minado Party
 
-Minha versão do clássico Campo Minado, feita em C++. Ela começou no terminal e agora tem interface gráfica feita com a biblioteca SFML, com imagens em pixel art, efeitos sonoros e música, num clima de programa de auditório: bloquinhos de gelatina, bandeirinhas de festa e lâmpadas piscando em volta do tabuleiro. O objetivo continua o mesmo: descobrir todas as células sem mina sem explodir nenhuma. Fiz este projeto para praticar o que estou aprendendo na faculdade de Ciência da Computação. Espero que goste!
+Campo Minado em C++ com interface gráfica feita com a biblioteca **SFML 3**. A versão inclui pixel art, efeitos sonoros e música próprios, num tema de programa de auditório. O jogo é controlado com o mouse, e o teclado serve só para pausar e voltar ao menu.
 
-![Menu do jogo](docs/menu.png)
+![Menu inicial](docs/menu.png)
 
-![Partida em andamento](docs/partida.png)
+## Funcionalidades
 
-## Como jogar
+- Três níveis clássicos e um nível personalizado (de 2x2 até 30x30).
+- Primeira jogada sempre segura.
+- Revelação em cascata com animação em onda.
+- Abertura das vizinhas com um clique sobre um número.
+- Placar com minas restantes, cronômetro e mascote que reage às jogadas.
+- Pausa com cortina de palco, durante a qual o cronômetro para.
+- Pausa automática quando a janela perde o foco.
+- Recordes (5 melhores tempos por nível) salvos em arquivo, com o nome digitado num teclado na tela.
+- Música no menu e na partida, efeitos sonoros e botão para tirar o som.
+- Animações de explosão, de tremor de tela e de confete na vitória.
 
-Você precisa do `g++`, do `make` e da biblioteca **SFML 3** instalados. Eu uso no WSL: a janela do jogo abre pelo WSLg, que já vem no WSL atualizado (se ela não abrir, rode `wsl --update` no PowerShell). Se o jogo abrir sem som no WSL, instale o `libpulse0` com `sudo apt install libpulse0`.
+## Compilação
+
+### Requisitos
+
+- `g++` com suporte a C++17 e `make`
+- SFML **3.0** ou mais nova. O SFML 2.x não é compatível.
+
+No Windows, o projeto roda pelo WSL. A janela abre pelo WSLg, que já vem no WSL atualizado (`wsl --update` no PowerShell). Para ter som no WSL, instale também o `libpulse0`.
 
 ### Instalando o SFML 3
 
-Primeiro veja a versão do seu Ubuntu com `lsb_release -a`.
+Para verificar a versão do Ubuntu, use `lsb_release -a`.
 
-**Ubuntu 26.04 ou mais novo:** o SFML 3 já vem pelo apt.
+**Ubuntu 26.04 ou mais novo** (o SFML 3 está no apt):
 
 ```
 sudo apt install g++ make libsfml-dev
 ```
 
-**Ubuntu 24.04 (ou mais antigo):** o apt só tem o SFML 2, que não serve para este projeto. Dá para compilar o SFML 3 uma vez só, com estes comandos:
+**Ubuntu 24.04 ou mais antigo** (o apt só oferece o SFML 2.6, então é preciso compilar o SFML 3 uma vez):
 
 ```
 sudo apt install g++ make cmake git libxrandr-dev libxcursor-dev libxi-dev libudev-dev libfreetype-dev libflac-dev libvorbis-dev libgl1-mesa-dev libegl1-mesa-dev
@@ -31,131 +47,160 @@ sudo cmake --install SFML/build
 sudo ldconfig
 ```
 
-A compilação do SFML demora alguns minutos. Depois disso a pasta `SFML` pode ser apagada.
+A pasta `SFML` pode ser apagada depois da instalação. O Makefile procura primeiro em `/usr/local/lib`, então o SFML 3 compilado é usado mesmo que um SFML 2 do apt também esteja instalado.
 
-### Rodando o jogo
+### Comandos do Makefile
 
-Dentro da pasta do projeto, digite:
+| Comando | O que faz |
+|---|---|
+| `make` | Compila o jogo (gera `campo-minado`) |
+| `make run` | Compila e abre o jogo |
+| `make test` | Compila e roda os testes automáticos (não precisa do SFML) |
+| `make experimento` | Mede a cascata num tabuleiro 1000x1000 |
+| `make debug` | Compila com AddressSanitizer e UndefinedBehaviorSanitizer |
+| `make clean` | Apaga os arquivos compilados |
 
-```
-make run
-```
+O jogo deve ser aberto **a partir da pasta do projeto**, porque carrega os arquivos de `assets/` por caminho relativo.
 
-O jogo precisa ser aberto de dentro da pasta do projeto, porque as imagens e os sons ficam na pasta `assets`.
+Um número passado na linha de comando é usado como semente do sorteio: com `./campo-minado 42`, as minas saem sempre nas mesmas posições.
 
-Também dá para rodar os testes com `make test` (eles não precisam do SFML) e apagar os arquivos compilados com `make clean`.
+## Como jogar
 
-Se um número for passado ao abrir o jogo (ex.: `./campo-minado 42`), ele é usado como semente, e as minas saem sempre nas mesmas posições.
+O objetivo é revelar todas as células sem mina. Cada número indica quantas minas existem nas 8 células em volta.
 
-## Controles
+![Partida em andamento](docs/partida.png)
 
-O jogo é todo feito com o mouse. O teclado só serve para pausar e para voltar ao menu inicial.
+### Controles
 
-- **Botão esquerdo** numa célula escondida: revela a célula.
-- **Botão direito**: coloca uma bandeira (ou tira, se já tiver uma).
-- **Botão esquerdo num número já revelado** (ou botão do meio): se a quantidade de bandeiras em volta for igual ao número, revela de uma vez todas as vizinhas sem bandeira.
-- **Rosto do mascote**, no alto da tela: começa outra partida no mesmo nível.
-- **Botão de som**, no canto de cima: liga e desliga a música e os efeitos.
-- **ESC** ou **P**: pausa e continua a partida (o tempo para durante a pausa).
-- **M**: volta ao menu inicial (com o jogo pausado, terminado ou em outra tela).
+| Ação | Comando |
+|---|---|
+| Revelar célula | Botão esquerdo |
+| Colocar ou tirar bandeira | Botão direito |
+| Abrir as vizinhas de um número | Botão esquerdo sobre o número (ou botão do meio) |
+| Recomeçar no mesmo nível | Clique no mascote do placar |
+| Ligar ou desligar o som | Botão no canto superior direito |
+| Pausar e continuar | `ESC` ou `P` |
+| Voltar ao menu inicial | `M` (com o jogo pausado, terminado ou em outra tela) |
 
-O jogo também pausa sozinho se você trocar de janela no meio de uma partida.
+### Placar
 
-## Regras
+![Placar](docs/placar.png)
 
-- Se revelar uma célula com mina, você perde.
-- A primeira jogada nunca tem mina.
-- Cada célula sem mina mostra quantas minas existem nas 8 células em volta dela.
-- Você pode marcar com uma bandeira as células onde acha que tem mina. A bandeira é só um lembrete, e uma célula marcada não pode ser revelada até você tirar a bandeira.
-- Quando uma célula não tem nenhuma mina em volta, as vizinhas dela são reveladas sozinhas, e isso continua até chegar nas células com números.
-- O contador rosa, no alto da tela, mostra quantas minas faltam marcar (minas menos bandeiras).
-- O cronômetro começa no primeiro clique.
-- Você vence quando revelar todas as células sem mina.
+O mascote muda de expressão: fica surpreso enquanto o botão está apertado sobre o tabuleiro, põe óculos escuros na vitória e fica tonto na derrota.
+
+### Peças do tabuleiro
+
+![Peças](docs/pecas.png)
+
+### Regras
+
+- A primeira jogada nunca tem mina. As minas são sorteadas só depois do primeiro clique.
+- Uma célula sem minas em volta abre as vizinhas sozinha, em cascata, até chegar em células com número.
+- Uma célula com bandeira não pode ser revelada até a bandeira ser retirada.
+- O contador de minas mostra minas menos bandeiras, e pode ficar negativo se houver bandeiras demais.
+- O cronômetro começa no primeiro clique e para durante a pausa.
+
+### Abrir as vizinhas de um número
+
+Quando a quantidade de bandeiras em volta de um número já revelado é igual ao próprio número, um clique sobre ele revela de uma vez todas as vizinhas sem bandeira. Se alguma bandeira estiver no lugar errado, uma mina é revelada e a partida termina.
+
+![Abrir vizinhas](docs/abrir_vizinhas.png)
 
 ## Níveis
 
-- Iniciante -> 9x9, 10 minas.
-- Intermediário -> 16x16, 40 minas.
-- Especialista -> 16x30, 99 minas.
-- Personalizado -> você escolhe com as barras quantas linhas (2 a 30), quantas colunas (2 a 30) e quantas minas quer.
+| Nível | Tamanho | Minas |
+|---|---|---|
+| Iniciante | 9 x 9 | 10 |
+| Intermediário | 16 x 16 | 40 |
+| Especialista | 16 x 30 | 99 |
+| Personalizado | 2 a 30 linhas, 2 a 30 colunas | 1 até (células - 1) |
+
+No nível personalizado, os valores são escolhidos arrastando as barras ou com os botões `-` e `+`. O número máximo de minas se ajusta sozinho ao tamanho do tabuleiro. Esse nível não guarda recordes.
+
+![Nível personalizado](docs/personalizado.png)
+
+## Pausa
+
+A pausa fecha uma cortina sobre o tabuleiro e esconde as células. O cronômetro e a música param até a partida continuar.
+
+![Pausa](docs/pausa.png)
+
+## Fim da partida
+
+**Derrota:** a mina revelada explode, a tela treme e as outras minas aparecem a partir da explosão. Bandeiras colocadas em células sem mina ganham um X.
+
+![Explosão](docs/explosao.png)
+
+![Derrota](docs/derrota.png)
+
+**Vitória:** as minas restantes recebem bandeira automaticamente, as lâmpadas da moldura piscam em cores e caem confetes.
+
+![Vitória](docs/vitoria.png)
 
 ## Recordes
 
-O jogo marca quanto tempo você levou para vencer. Se for um dos 5 melhores tempos do nível, aparece um teclado na tela para você escrever seu nome com o mouse, e o tempo é guardado no arquivo `recordes.txt`. Dá para ver os recordes pelo botão "Recordes" do menu. O arquivo continua no mesmo formato da versão de terminal, então os recordes antigos continuam valendo.
+Um tempo que entra entre os 5 melhores do nível abre um teclado na tela para digitar o nome (até 12 caracteres) com o mouse. Sem nome, o recorde fica como `JOGADOR`.
 
-## Como o projeto está organizado
+![Novo recorde](docs/novo_recorde.png)
+
+Os recordes ficam no arquivo `recordes.txt`, uma linha por recorde, no formato `nivel tempo nome`. As chaves dos níveis no arquivo são `Beginner`, `Medium` e `Expert`, as mesmas da versão de terminal, então recordes antigos continuam válidos. A lista aparece no botão **Recordes** do menu.
+
+![Recordes](docs/recordes.png)
+
+## Estrutura do projeto
 
 ```
 campo-minado/
 ├── assets/
-│   ├── imagens/  pixel art do jogo (peças, mascotes, cenários, botões...)
-│   ├── sons/     efeitos sonoros e músicas
-│   └── fonte/    fonte Pixelify Sans e a licença dela
-├── docs/         imagens usadas neste README
-├── src/          código do jogo
-├── testes/       testes automáticos das regras
+│   ├── imagens/   pixel art (peças, mascotes, cenários, botões, ícones)
+│   ├── sons/      efeitos sonoros (.wav) e músicas (.ogg)
+│   └── fonte/     fonte Pixelify Sans e sua licença
+├── docs/          imagens deste README
+├── src/           código-fonte
+├── testes/        testes automáticos das regras
 ├── experimento.cpp
 ├── Makefile
 └── README.md
 ```
 
-## Curiosidade: a revelação em cascata
+## Organização do código (TADs)
 
-Quando você revela uma célula sem minas em volta, o jogo precisa abrir as vizinhas dela, depois as vizinhas das vizinhas, e assim por diante. Dá para fazer isso com recursão (uma função que chama ela mesma), mas num tabuleiro gigante, de 1000x1000, a função chama ela mesma tantas vezes que o programa fecha com erro. Por isso usei uma fila: o jogo vai guardando as células que ainda precisa abrir e trata uma de cada vez. O arquivo `experimento.cpp` testa exatamente esse caso (rode com `make experimento`).
+As regras ficam separadas da interface: `Celula`, `Tabuleiro` e `Recordes` não usam o SFML, e por isso os testes rodam sem a biblioteca.
 
-Na versão gráfica, as células abertas pela cascata aparecem em forma de onda: quanto mais longe do clique, mais tarde a célula aparece.
+| Classe | Arquivos | Responsabilidade |
+|---|---|---|
+| `Celula` | `celula.h/.cpp` | Estado de uma posição: mina, minas vizinhas, revelada e bandeira |
+| `Tabuleiro` | `tabuleiro.h/.cpp` | Sorteio das minas, revelação com cascata, abertura das vizinhas, bandeiras, vitória e derrota |
+| `Recordes` | `recordes.h/.cpp` | Os 5 melhores tempos por nível, lidos e salvos em arquivo |
+| `Recursos` | `recursos.h/.cpp` | Carrega imagens, fonte, sons e músicas, e toca os sons |
+| `Botao` | `botao.h/.cpp` | Botão clicável com os estados normal, mouse em cima e apertado |
+| `TabuleiroVisual` | `tabuleiro_visual.h/.cpp` | Desenho do tabuleiro, células sob o mouse, animações e moldura com lâmpadas |
+| `TecladoVirtual` | `teclado_virtual.h/.cpp` | Teclado na tela para digitar o nome do recorde |
+| `Confete`, `Nuvens` | `efeitos.h/.cpp` | Partículas de confete e nuvens em movimento |
+| `Jogo` | `jogo.h/.cpp` | Janela, eventos de mouse e teclado, troca de telas e desenho de cada tela |
+| funções auxiliares | `desenho.h/.cpp` | Painéis redimensionáveis, texto com acentos (UTF-8), placar de LED |
 
-## O que aprendi
+Fluxo de telas controlado pela classe `Jogo`:
 
-- Separar o programa em partes (célula, tabuleiro e recordes), cada uma com sua função.
-- Usar `vector` para montar tabuleiros de tamanhos diferentes.
-- Sortear as minas com números aleatórios.
-- Tratar o que o usuário digita sem o programa quebrar.
-- Que recursão nem sempre é a melhor escolha.
-- Salvar e ler dados de um arquivo.
-- Testar o código com `assert`.
-- Usar Makefile, Git e GitHub.
+```
+Menu ──> Partida <──> Pausa
+ │         │
+ │         └──> Novo recorde ──> resultado da partida
+ ├──> Personalizado ──> Partida
+ └──> Recordes
+```
 
-## TADs (para o programador)
+## Detalhes de implementação
 
-As regras do jogo ficam em Célula, Tabuleiro e Recordes, que não dependem do SFML. O resto cuida da parte gráfica.
+- **Cascata com fila:** a revelação em cascata usa uma fila (busca em largura) em vez de recursão. Num tabuleiro de 1000x1000, a recursão estoura a pilha, enquanto a fila revela quase 1 milhão de células em poucos milissegundos (`make experimento`).
+- **Animação em onda:** cada célula revelada recebe um atraso proporcional à distância até o clique, limitado a 0,6 s.
+- **Pixel art nítida:** o tamanho das células na tela é sempre múltiplo de 16 pixels (16, 32, 48 ou 64), escolhido para o tabuleiro caber na janela de 1280x720.
+- **Texto com acentos:** as strings do código estão em UTF-8 e são convertidas com `sf::String::fromUtf8`.
 
-### Célula
+## Testes
 
-Guarda o estado de uma posição do tabuleiro: se tem mina, quantas minas tem em volta, se já foi revelada e se tem bandeira. Dá para consultar e mudar essas informações, revelar a célula e colocar ou tirar a bandeira.
-
-### Tabuleiro
-
-Guarda as células numa matriz feita com `vector`. Ele sorteia as minas depois da primeira jogada, calcula quantas minas cada célula tem em volta, revela as células (com a cascata), revela as vizinhas de um número quando as bandeiras em volta estão completas, coloca e tira bandeiras e diz se o jogador ganhou ou perdeu.
-
-### Recordes
-
-Guarda os 5 melhores tempos de cada nível, em ordem, e salva tudo no arquivo `recordes.txt`.
-
-### Recursos
-
-Carrega uma vez só as imagens, a fonte, os efeitos sonoros e as músicas, e toca os sons quando o jogo pede.
-
-### Botao
-
-Botão clicável com o mouse, que muda de aparência quando o mouse passa por cima e quando é apertado.
-
-### TabuleiroVisual
-
-Cuida da aparência do tabuleiro: o tamanho das células na tela, qual célula está embaixo do mouse, as animações (onda da cascata, bandeira caindo, explosão) e a moldura com lâmpadas.
-
-### TecladoVirtual
-
-Teclado desenhado na tela para escrever o nome do recorde só com o mouse.
-
-### Confete e Nuvens
-
-Efeitos de enfeite: confete caindo nas comemorações e nuvens passando no céu.
-
-### Jogo
-
-Junta tudo: abre a janela, trata o mouse e o teclado, troca entre as telas (menu, nível personalizado, recordes, partida, pausa e novo recorde) e desenha cada uma delas.
+`make test` roda 13 testes com `assert`, cobrindo a contagem de vizinhas, as posições válidas, a vitória, a derrota, a cascata (inclusive com bandeiras), as bandeiras, a primeira jogada segura, a abertura das vizinhas (com bandeira certa e errada) e a ordenação e gravação dos recordes.
 
 ## Créditos
 
-As imagens, os efeitos sonoros e as músicas foram feitos especialmente para este projeto. A fonte é a [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans), distribuída sob a licença SIL Open Font License (o texto da licença está em `assets/fonte/OFL.txt`).
+As imagens, os efeitos sonoros e as músicas foram feitos para este projeto. A fonte é a [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans), sob a SIL Open Font License (texto em `assets/fonte/OFL.txt`).
