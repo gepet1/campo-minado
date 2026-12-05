@@ -1,8 +1,12 @@
 # Campo Minado Party
 
-Campo Minado em C++ com interface gráfica feita com a biblioteca **SFML 3**. A versão inclui pixel art, efeitos sonoros e música próprios, num tema de programa de auditório. O jogo é controlado com o mouse, e o teclado serve só para pausar e voltar ao menu.
+Campo Minado em C++ com interface gráfica feita com a biblioteca **SFML 3**. A versão inclui pixel art, efeitos sonoros e música próprios. O jogo é controlado com o mouse, e o teclado serve só para pausar e voltar ao menu.
 
 ![Menu inicial](docs/menu.png)
+
+## Inspiração
+
+- O jogo tem como inspiração o trabalho de projeto final (INF110), de 2026-1. Nesta época, eu havia começado a mexer com linguagens de programação, então tinha um conhecimento raso, e também não tive tanto tempo quanto gostaria para trabalhar nele. Então, aqui, fiz um jogo completamente diferente, porém com a mesma biblioteca. O jogo é inspirado no clássico minesweeper, com temática similar ao do jogo Fall Guys, mais animado e colorido. O trabalho foi desenvolvido ao longo do semestre 2026-2, em conjunto com os estudos de programaçaõ 2(INF112), espero que goste! 💣
 
 ## Funcionalidades
 
@@ -22,32 +26,16 @@ Campo Minado em C++ com interface gráfica feita com a biblioteca **SFML 3**. A 
 ### Requisitos
 
 - `g++` com suporte a C++17 e `make`
-- SFML **3.0** ou mais nova. O SFML 2.x não é compatível.
+- SFML **3.0** ou mais nova.
 
 No Windows, o projeto roda pelo WSL. A janela abre pelo WSLg, que já vem no WSL atualizado (`wsl --update` no PowerShell). Para ter som no WSL, instale também o `libpulse0`.
 
 ### Instalando o SFML 3
 
-Para verificar a versão do Ubuntu, use `lsb_release -a`.
-
-**Ubuntu 26.04 ou mais novo** (o SFML 3 está no apt):
-
+**De dentro do Ubuntu, rode:**
 ```
 sudo apt install g++ make libsfml-dev
 ```
-
-**Ubuntu 24.04 ou mais antigo** (o apt só oferece o SFML 2.6, então é preciso compilar o SFML 3 uma vez):
-
-```
-sudo apt install g++ make cmake git libxrandr-dev libxcursor-dev libxi-dev libudev-dev libfreetype-dev libflac-dev libvorbis-dev libgl1-mesa-dev libegl1-mesa-dev
-git clone --branch 3.0.2 --depth 1 https://github.com/SFML/SFML.git
-cmake -S SFML -B SFML/build -DBUILD_SHARED_LIBS=ON -DSFML_USE_SYSTEM_DEPS=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build SFML/build -j4
-sudo cmake --install SFML/build
-sudo ldconfig
-```
-
-A pasta `SFML` pode ser apagada depois da instalação. O Makefile procura primeiro em `/usr/local/lib`, então o SFML 3 compilado é usado mesmo que um SFML 2 do apt também esteja instalado.
 
 ### Comandos do Makefile
 
@@ -201,6 +189,3 @@ Menu ──> Partida <──> Pausa
 
 `make test` roda 13 testes com `assert`, cobrindo a contagem de vizinhas, as posições válidas, a vitória, a derrota, a cascata (inclusive com bandeiras), as bandeiras, a primeira jogada segura, a abertura das vizinhas (com bandeira certa e errada) e a ordenação e gravação dos recordes.
 
-## Créditos
-
-As imagens, os efeitos sonoros e as músicas foram feitos para este projeto. A fonte é a [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans), sob a SIL Open Font License (texto em `assets/fonte/OFL.txt`).
