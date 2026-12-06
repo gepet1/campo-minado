@@ -44,7 +44,7 @@ Jogo::Jogo(bool semente_fixa, unsigned int semente)
 }
 
 bool Jogo::iniciar() {
-  janela.create(sf::VideoMode({LARGURA_JANELA, ALTURA_JANELA}), "Campo Minado Party",
+  janela.create(sf::VideoMode({LARGURA_JANELA, ALTURA_JANELA}), "Bomb Falls",
                 sf::Style::Titlebar | sf::Style::Close);
   janela.setFramerateLimit(60);
   janela.setKeyRepeatEnabled(false);

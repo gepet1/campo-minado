@@ -2,7 +2,7 @@
 #include <sstream>
 #include "jogo.h"
 
-// Se um numero for passado na linha de comando (ex.: ./campo-minado 42),
+// Se um numero for passado na linha de comando (ex.: ./bomb-falls 42),
 // ele e usado como semente, e as minas saem sempre nas mesmas posicoes.
 int main(int argc, char* argv[]) {
   bool semente_fixa = false;

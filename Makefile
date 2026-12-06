@@ -12,7 +12,7 @@ INTERFACE = src/recursos.cpp src/desenho.cpp src/botao.cpp src/efeitos.cpp \
             src/tabuleiro_visual.cpp src/teclado_virtual.cpp src/jogo.cpp
 FONTES = $(LOGICA) $(INTERFACE)
 CABECALHOS = $(wildcard src/*.h)
-EXEC = campo-minado
+EXEC = bomb-falls
 
 all: $(EXEC)
 

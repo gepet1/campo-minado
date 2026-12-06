@@ -1,4 +1,4 @@
-# Campo Minado Party
+# Bomb Falls
 
 Campo Minado em C++ com interface gráfica feita com a biblioteca **SFML 3**. A versão inclui pixel art, efeitos sonoros e música próprios. O jogo é controlado com o mouse, e o teclado serve só para pausar e voltar ao menu.
 
@@ -41,7 +41,7 @@ sudo apt install g++ make libsfml-dev
 
 | Comando | O que faz |
 |---|---|
-| `make` | Compila o jogo (gera `campo-minado`) |
+| `make` | Compila o jogo (gera `bomb-falls`) |
 | `make run` | Compila e abre o jogo |
 | `make test` | Compila e roda os testes automáticos (não precisa do SFML) |
 | `make experimento` | Mede a cascata num tabuleiro 1000x1000 |
@@ -50,7 +50,7 @@ sudo apt install g++ make libsfml-dev
 
 O jogo deve ser aberto **a partir da pasta do projeto**, porque carrega os arquivos de `assets/` por caminho relativo.
 
-Um número passado na linha de comando é usado como semente do sorteio: com `./campo-minado 42`, as minas saem sempre nas mesmas posições.
+Um número passado na linha de comando é usado como semente do sorteio: com `./bomb-falls 42`, as minas saem sempre nas mesmas posições.
 
 ## Como jogar
 
